@@ -215,19 +215,19 @@ hal_result_t hal_usart_init(hal_dev_usart_t *pdev, hal_pin_t tx_pin, hal_pin_t r
         return HAL_DEV_NOEXIST;
     }
     
-    for(i = 1; i < tx_pin_table[pdev->id][tx_pin_table[pdev->id][0]]; i++)
+    for(i = 1; i < tx_pin_table[pdev->id][0]; i++)
     {
         if(tx_pin_table[pdev->id][i] == tx_pin)
         {
             goto txpin_exist;
         }
     }
-    return HAL_PIN_NOEXIST;
+    return HAL_TXPIN_NOEXIST;
 txpin_exist:
     //check rx pin exist
     if(rx_pin != rx_pin_table[pdev->id][i])
     {
-        return HAL_PIN_NOEXIST;
+        return HAL_RXPIN_NOEXIST;
     }
 
     hal_usart_dma_init(pdev);

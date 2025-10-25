@@ -28,7 +28,8 @@ typedef enum
 {
     HAL_OK     = 0,
     HAL_DEV_NOEXIST,
-    HAL_PIN_NOEXIST,
+    HAL_TXPIN_NOEXIST,
+    HAL_RXPIN_NOEXIST
 
     HAL_WRITE_OVERLEN,
     HAL_WRITE_BUSY,
